@@ -4,7 +4,7 @@
 int main(int argc, char **argv){
 
     if(argc != 2){
-        printf("Usage: my_cat <filename>\n");
+        printf("Usage: cat <filename>\n");
         exit(1);
     }
 

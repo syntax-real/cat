@@ -13,7 +13,7 @@ typedef struct Vector
     int capacity;
 } Vector;
 
-void init_vector(Vector* v){
+void init_vector(Vector *v){
     v->pointer = malloc(VECTOR_INITIAL_CAPACITY * sizeof(int)); // 4 elements
     v->capacity = VECTOR_INITIAL_CAPACITY;
     v->size = 0;
@@ -29,7 +29,7 @@ void push(Vector* v, int value){
     if(v->size == v->capacity){
         v->capacity *= 2;
 
-        int* tmp = realloc(v->pointer, v->capacity * sizeof(int)); // 4 -> 8
+        int *tmp = realloc(v->pointer, v->capacity * sizeof(int)); // 4 -> 8
         
         if(tmp == NULL){
             printf("realloc error. \n");
@@ -43,7 +43,7 @@ void push(Vector* v, int value){
     v->size++;
 }
 
-int get(Vector* v, int index){
+int get(Vector *v, int index){
     if(index < 0 || index >= v->size){
         printf("error.");
         exit(1);
@@ -65,7 +65,7 @@ int pop(Vector *v){
     return tmp;
 }
 
-void free_vector(Vector* v){
+void free_vector(Vector *v){
     free(v->pointer);
     
     v->pointer = NULL;
